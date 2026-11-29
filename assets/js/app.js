@@ -7,7 +7,7 @@ const mobileDocumentViewer =
  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 if (mobileDocumentViewer) {
- for (const button of document.querySelectorAll('#cv-view, [data-certificate]')) {
+ for (const button of document.querySelectorAll('[data-certificate]')) {
   const pdf = new URL(button.getAttribute('href'), document.baseURI);
   const viewer = new URL('../vendor/pdfjs/web/viewer.html', import.meta.url);
   viewer.searchParams.set('file', pdf.pathname + pdf.search);
